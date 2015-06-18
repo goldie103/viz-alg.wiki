@@ -1,0 +1,91 @@
+#+OPTIONS: html-link-use-abs-url:nil html-postamble:auto html-preamble:t
+#+OPTIONS: html-scripts:t html-style:t html5-fancy:t tex:t
+#+CREATOR: <a href="http://www.gnu.org/software/emacs/">Emacs</a> 24.5.1 (<a href="http://orgmode.org">Org</a> mode 8.2.10)
+#+HTML_CONTAINER: div
+#+HTML_DOCTYPE: xhtml-strict
+* System Models
+All diagrams can be viewed as a PDF [[Diagrams.pdf][here]]. Some have been repeated below for ease.
+** Data Flow Diagram (lv1)
+[[img\dfd-lv1.png]]
+** Data Dictionary
+  | Identifier     | Type                         | Size | Description                                                                  | Example                                   |
+  |----------------+------------------------------+------+------------------------------------------------------------------------------+-------------------------------------------|
+  | Visualizations | Array of Strings             |  256 | List of possible visualizations as a constant                                | ["Bogosort", "Bogobogosort", "Quicksort"] |
+  | Visualization  | String                       |  256 | Selected visualization                                                       | "Bogobogosort"                            |
+  | Inputs         | Array of Integers or Strings |  256 | Array to be sorted in the visualization, determined by type of user-provided | [0, 21, 42, 4, 3, 6, 9, 33 ]              |
+  | IsAscending    | Boolean                      |    2 | Whether or not to sort in ascending order                                    | True                                      |
+
+* Algorithms
+  All examples sort in ascending order
+** Insertion sort
+   #+BEGIN_SRC vbnet
+FOR i = 1 TO Length of List - 1
+    Current = List[i]
+    FOR ToShift = i TO 0 STEP -1
+        IF List[ToShift-1] > Current THEN BREAK
+        List[ToShift] = List[ToShift-1]
+    END FOR
+    List[ToShift] = Current
+END FOR
+   #+END_SRC
+
+** Selection sort
+   #+BEGIN_SRC vbnet
+FOR i = 0 TO Length of List - 1
+    Swap List[i] and List[Index of MIN(List from i to end)]
+NEXT
+   #+END_SRC
+
+** Bubble sort
+   #+BEGIN_SRC vbnet
+WHILE TRUE
+    IsSorted = True
+    FOR i=0 TO Length of List - 1 STEP 2
+        IF List[i] > List[i+1] THEN
+            Swap the items
+            IsSorted = False
+        END IF
+    END FOR
+END WHILE
+   #+END_SRC
+
+** Bogosort
+   #+BEGIN_SRC vbnet
+WHILE List is not sorted
+    Shuffle List
+END WHILE
+   #+END_SRC
+
+** Bogobogosort
+   #+BEGIN_SRC vbnet
+i = 1
+WHILE i != Length of List
+
+    IF List is not sorted THEN
+        i = 1
+    END IF
+
+    IF List[Items 0 to i] are not sorted THEN
+        Shuffle List[Items 0 to i]
+    END IF
+
+END FOR
+   #+END_SRC
+
+** Stooge sort
+   #+BEGIN_SRC vbnet
+SUB StoogeSort(List, Start = 0, Last = Length of List - 1)
+    IF List[0] < List[Length of List - 1] THEN
+        Swap first and last values
+    END IF
+    IF Length of List >= 3 THEN
+        ThirdMark = Length of List DIV 3
+        StoogeSort(List from 0 to ThirdMark, i.e. first third of List)
+        StoogeSort(List from ThirdMark to end of list, i.e. last 2/3 of List)
+        StoogeSort(List from 0 to ThirdMark, i.e. first third of List)
+    END IF
+    RETURN List
+END SUB
+   #+END_SRC
+
+* Interface

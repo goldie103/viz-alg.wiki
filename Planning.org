@@ -1,4 +1,4 @@
-#+PROPERTY: Effort_ALL 00:15 00:30 01:00 01:30 02:00 03:00 05:00 08:00
+#+PROPERTY: Effort_ALL 01:00 01:30 02:00 03:00 05:00 08:00
 
 * ☐ Visualization software                              :taskjuggler_project:
   :PROPERTIES:
@@ -6,17 +6,12 @@
   :END:
   
 ** ☐ Specification
-   CLOCK: [2015-06-16 Tue 02:43]--[2015-06-16 Tue 02:48] =>  0:05
-   :PROPERTIES: 
-   :BLOCKER:  start
-   :END:
-
 *** ☒ Initial problem definition
+   CLOCK: [2015-06-16 Tue 02:43]--[2015-06-16 Tue 02:48] =>  0:05
    CLOCK: [2015-06-15 Mon 01:42]--[2015-06-15 Mon 02:50] => 1:08
    :PROPERTIES: 
-   :Effort:   00:15
-   :BLOCKER:  start
-   :END:
+   :Effort:   01:00
+   :END:      
 
 *** ☐ System modelling
 **** ☒ DFD
@@ -25,25 +20,28 @@
      :PROPERTIES:
      :Effort:   01:00
      :END:
-
+   
 **** ☐ Structure chart
      :PROPERTIES:
      :Effort:   01:00
      :END:
+
 **** ☐ IPO Diagram
      :PROPERTIES:
-     :Effort:   00:30
+     :Effort:   01:00
      :END:
+
 **** ☒ Data dictionary
    CLOCK: [2015-06-15 Mon 02:59]--[2015-06-15 Mon 03:18] =>  0:19
      :PROPERTIES:
-     :Effort:   00:15
+     :Effort:   01:00
      :END:
-     
+   
 **** ☐ Storyboards
      :PROPERTIES:
      :Effort:   01:00
      :END:
+
 *** ☐ Known algorithms
    CLOCK: [2015-06-16 Tue 02:27]--[2015-06-16 Tue 02:32] =>  0:05
    CLOCK: [2015-06-15 Mon 02:42]--[2015-06-15 Mon 02:50] =>  0:08
@@ -52,9 +50,12 @@
     :END:
     
 ** ☐ Timekeeping
+   CLOCK: [2015-06-18 Thu 21:25]
+   CLOCK: [2015-06-18 Thu 21:20]--[2015-06-18 Thu 21:25] =>  0:05
+   CLOCK: [2015-06-18 Thu 19:24]--[2015-06-18 Thu 20:38] =>  1:14
    CLOCK: [2015-06-18 Thu 12:24]--[2015-06-18 Thu 12:38] =>  0:14
    :PROPERTIES:
-   :Effort:   01:30
+   :Effort:   2:00
    :END:
 ** ☐ Software Development
    :PROPERTIES:
@@ -83,38 +84,45 @@
    :END:      
 *** ☐ Alpha Test
     :PROPERTIES:
-    :Effort:   01:30
+    :Effort:   01:00
     :task_id:  alpha
     :BLOCKER:  backend
     :END:
-**** Test data dictionary
-**** Comparison with original specification
 *** ☐ Beta Test
     :PROPERTIES:
     :Effort:   01:00
     :task_id:  beta
     :BLOCKER:  frontend
     :END:
-**** Comparison with original specification
-   
 ** ☐ Documentation
    :PROPERTIES:
    :task_id:  docs
-   :BLOCKER:  start
-   :END:
+   :END:      
 
 *** Internal Documentation
-    :PROPERTIES:
-    :Effort:   00:30
-    :END:
+  :PROPERTIES:
+  :Effort:   1:00
+  :END:
 *** User Documentation
-    :PROPERTIES:
-    :Effort:   01:00
-    :END:
 **** User guide
+  :PROPERTIES:
+  :Effort:   1:00
+  :END:
+
 **** Getting Started/Installation guide
+  :PROPERTIES:
+  :Effort:   1:00
+  :END:
+     
 **** Troubleshooting guide
+  :PROPERTIES:
+  :Effort:   1:00
+  :END:
+
 **** Tutorial
+  :PROPERTIES:
+  :Effort:   1:00
+  :END:
 
 ** ☐ Milestones
 *** ☐ Project start

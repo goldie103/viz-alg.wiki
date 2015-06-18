@@ -4,9 +4,11 @@
 #+HTML_CONTAINER: div
 #+HTML_DOCTYPE: xhtml-strict
 * System Models
-All diagrams can be viewed as a PDF [[Diagrams.pdf][here]]. Some have been repeated below for ease.
-** Data Flow Diagram (lv1)
+  All diagrams can be viewed in a single PDF. Some have been repeated below for ease.
+** Data Flow Diagram
 [[img/dfd-lv1.png]]
+** Structure chart
+[[img/structurechart.png]]
 ** Data Dictionary
   | Identifier     | Type                         | Size | Description                                                                  | Example                                   |
   |----------------+------------------------------+------+------------------------------------------------------------------------------+-------------------------------------------|

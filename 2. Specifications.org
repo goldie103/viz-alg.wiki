@@ -4,11 +4,13 @@
 #+HTML_CONTAINER: div
 #+HTML_DOCTYPE: xhtml-strict
 * System Models
-  Data flow diagram, context diagram, and structure chart can all be found in a single PDF document here, and have also been repeated below for ease.
+  Source files for diagrams can be found by cloning the full wiki repository, or directly from [[resources\specs\diagrams.odg][here]].
+** Context diagram
+   [[resources/specs/diag-dfdlv0.png]]
 ** Data Flow Diagram
-[[resource/diagrams/dfd-lv1.png]]
+   [[resource/specs/diag-dfdlv1.png]]
 ** Structure chart
-[[resource/diagrams/structurechart.png]]
+   [[resource/specs/diag-structure.png]]
 ** Input Output Diagram
 | Input | Process | Output |
 |---+---+---|
@@ -246,10 +248,10 @@ END SUB
    #+END_SRC
 
 * Interface
-  Wireframe prototypes for the initial webapp interface are reproduced below. A minimal style is going to be taken, with information summed up in a simple and compact way allowing for fewer required pages.
+  Wireframe prototypes for the initial webapp interface are reproduced below. A minimal style is going to be taken, with information summed up in a simple and compact way allowing for fewer required pages. Source files for the wireframes can be found by cloning the wiki, or by downloading the OpenOffice Draw source files from [[resources\specs\wireframes.odg][here]].
 
 ** Home
-   [[resource/wireframes/home.png]]
+   [[resource/specs/wireframe-home.png]]
 
 ** Visualization / input page
-   [[resource/wireframes/viz.png]]
+   [[resource/specs/wireframe-viz.png]]

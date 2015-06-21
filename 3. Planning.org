@@ -1,0 +1,47 @@
+* [[resource/plan/reports/Plan.html][Gantt Chart]]
+  Time tracking was done using Emacs Org-Mode and exporting to Taskjuggler. 
+* Expected v. actual times
+  Emacs clocking functionality allows you to clock in and out with the times that you work on certain projects, and then allow comparison with expected work times to complete a project. The below table is generated with Emacs Org-Mode and column view reports.
+  #+BEGIN: columnview :id "file:resource/plan/Tracker.org" :hlines 2
+  | Task                                    | Estimated | Actual |
+  |-----------------------------------------+-----------+--------|
+  | * ☐ Viz-alg :taskjuggler_project:       |     20:15 |  17:55 |
+  |-----------------------------------------+-----------+--------|
+  | ** ☒ Specification                      |      4:30 |  13:04 |
+  | *** ☒ Initial problem definition        |     00:30 |   1:13 |
+  | *** ☒ System modelling                  |      2:30 |   6:22 |
+  | **** ☒ DFD                              |     00:30 |   2:55 |
+  | **** ☒ Structure chart                  |     00:30 |   1:08 |
+  | **** ☒ IPO Diagram                      |     00:15 |   0:05 |
+  | **** ☒ Data dictionary                  |     00:15 |   0:19 |
+  | **** ☒ Storyboards                      |     01:00 |   1:55 |
+  | *** ☒ Known algorithms                  |     01:30 |   5:29 |
+  |-----------------------------------------+-----------+--------|
+  | ** ☐ Timekeeping                        |      2:00 |   4:51 |
+  |-----------------------------------------+-----------+--------|
+  | ** ☐ Software Development               |      9:30 |        |
+  | *** ☐ Database                          |     01:30 |        |
+  | *** ☐ Back-End Functions                |     03:00 |        |
+  | *** ☐ Front-End Interface               |     05:00 |        |
+  |-----------------------------------------+-----------+--------|
+  | ** ☐ Software testing                   |      0:45 |        |
+  | *** ☐ Alpha Test                        |     00:15 |        |
+  | *** ☐ Beta Test                         |     00:30 |        |
+  |-----------------------------------------+-----------+--------|
+  | ** ☐ Documentation                      |      3:30 |        |
+  | *** Internal Documentation              |      1:00 |        |
+  | *** User Documentation                  |      2:30 |        |
+  | **** User guide                         |     00:30 |        |
+  | **** Getting Started/Installation guide |     01:00 |        |
+  | **** Troubleshooting guide              |     00:30 |        |
+  | **** Tutorial                           |     00:30 |        |
+  |-----------------------------------------+-----------+--------|
+  | ** ☐ Milestones                         |           |        |
+  | *** ☐ Project start                     |           |        |
+  | *** ☐ Alpha version                     |           |        |
+  | *** ☐ Beta version                      |           |        |
+  | *** ☐ Finished                          |           |        |
+  #+END:
+
+* Logbook
+  The functional equivalent of a logbook can be found by viewing commit logs of the project and the wiki.

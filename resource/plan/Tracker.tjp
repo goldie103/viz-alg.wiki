@@ -1,0 +1,143 @@
+project nil "Viz-alg" "1.0" 2015-06-17 - 2015-06-26 {
+  timingresolution 15 min
+  timeformat "%H-%d"
+}
+shift s40 "Part time shift" {
+  workinghours wed, thu, fri off
+}
+resource kelly "Kelly Stewart" {
+}
+task viz_alg "Viz-alg" {
+  purge allocate
+  allocate kelly
+  task specification "Specification" {
+    complete 100
+    task initial "Initial problem definition" {
+      complete 100
+      effort 0.5h
+    }
+    task system "System modelling" {
+      complete 100
+      task dfd "DFD" {
+        complete 100
+        effort 0.5h
+      }
+      task structure "Structure chart" {
+        complete 100
+        effort 0.5h
+      }
+      task ipo "IPO Diagram" {
+        complete 100
+        effort 0.2h
+      }
+      task data "Data dictionary" {
+        complete 100
+        effort 0.2h
+      }
+      task storyboards "Storyboards" {
+        complete 100
+        effort 1.0h
+      }
+    }
+    task known "Known algorithms" {
+      complete 100
+      effort 1.5h
+    }
+  }
+  task timekeeping "Timekeeping" {
+    complete 100
+    effort 2.0h
+  }
+  task software "Software Development" {
+    depends !timekeeping
+    task database "Database" {
+      effort 1.5h
+    }
+    task backend "Back-End Functions" {
+      depends !database
+      effort 3.0h
+    }
+    task frontend "Front-End Interface" {
+      depends !backend
+      effort 5.0h
+    }
+  }
+  task software_testing "Software testing" {
+    task alpha "Alpha Test" {
+      depends !!software.backend
+      effort 0.2h
+    }
+    task beta "Beta Test" {
+      depends !alpha, !!software.frontend
+      effort 0.5h
+    }
+  }
+  task docs "Documentation" {
+    task internal "Internal Documentation" {
+      effort 1.0h
+    }
+    task user "User Documentation" {
+      task user "User guide" {
+        effort 0.5h
+      }
+      task getting "Getting Started/Installation guide" {
+        effort 1.0h
+      }
+      task troubleshooting "Troubleshooting guide" {
+        effort 0.5h
+      }
+      task tutorial "Tutorial" {
+        effort 0.5h
+      }
+    }
+  }
+  task milestones "Milestones" {
+    task start "Project start" {
+      milestone
+    }
+    task alpha "Alpha version" {
+      depends !!software_testing.alpha
+      milestone
+    }
+    task beta "Beta version" {
+      depends !!software_testing.beta
+      milestone
+    }
+    task finished "Finished" {
+      depends !!software_testing.beta, !!docs
+      milestone
+    }
+  }
+}
+textreport report "Plan" {
+  formats html
+  header '== Tracker =='
+
+  center -8<-
+    [#Plan Plan] | [#Resource_Allocation Resource Allocation]
+    ----
+    === Plan ===
+    <[report id="plan"]>
+    ----
+    === Resource Allocation ===
+    <[report id="resourceGraph"]>
+  ->8-
+}
+
+# A traditional Gantt chart with a project overview.
+taskreport plan "" {
+  headline "Project Plan"
+  columns bsi, name, start, end, effort, chart
+  loadunit shortauto
+  hideresource 1
+}
+
+# A graph showing resource allocation. It identifies whether each
+# resource is under- or over-allocated for.
+resourcereport resourceGraph "" {
+  headline "Resource Allocation Graph"
+  columns no, name, effort, weekly
+  loadunit shortauto
+  hidetask ~(isleaf() & isleaf_())
+  sorttasks plan.start.up
+}

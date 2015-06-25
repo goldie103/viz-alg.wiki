@@ -48,6 +48,12 @@
   
 ** Wiki
   #+BEGIN: git-log-view :format "*%<(18,trunc)%cd* /%s/%+b" :args ("--date=local") :trunc t
+  *Wed Jun 24 00:30* /Add slightly nonsensical gantt chart/
+  *Wed Jun 24 00:02* /Put resource/plan/ under version control again/
+  Semantically it shouldn’t be, but practically it needs to be as frequent
+  data corruptions make the need for an offsite backup much more dire.
+  
+  *Wed Jun 24 00:02* /Add commit log for actual project/
   *Mon Jun 22 00:29* /Modify commit log format/
   Would like to use tables but org-mode doesn’t support multiline tables
   
@@ -139,24 +145,82 @@
 
 ** Project
    #+BEGIN: git-log-view :repo "../" :format "*%<(18,trunc)%cd* /%s/%+b" :args ("--date=local") :trunc t
-  *Tue Jun 23 23:00* /Add emacs autosave files/
-  *Tue Jun 23 22:54* /Add basic input form with returned result/
-  Currently only returns a default list sorted by the selected algorithm
-  
-  *Tue Jun 23 22:52* /Prepare for forms and add base template file/
-  Base template file contains things that don’t change page-to-page, e.g.
-  header and footer. Currently using Jinja2 templating engine.
-  
-  *Tue Jun 23 22:50* /Add bogosort and selection sort for testing/
-  *Tue Jun 23 22:48* /Add configuration file/
-  *Tue Jun 23 02:11* /Add flask virtualenv folder/
-  Shouldn't be under version control, but should be in final release so teacher can start program and go.
-  
-  *Tue Jun 23 02:09* /Add basic templates and pages/
-  Initial changes with base pages required to start work on backend function generation.
-  
-  *Sun Jun 14 22:18* /Add wiki folder/
-  *Sun Jun 14 22:17* /Modify wording/
-  *Sun Jun 14 18:33* /Initial commit/
-  
-  #+END:
+   *Thu Jun 25 13:19* /Add other venv folder and tmp folder/
+   /tmp contains logging and error outputs
+   /venv will maybe become new virtualenv once OS permissions are sorted out
+   
+   *Thu Jun 25 13:19* /Add coverage report for unit tests/
+   *Thu Jun 25 11:36* /Add general template macro for form fields/
+   Allows information to be input through scripts rather than html files,
+   which is great for separation of concerns. Also means allowing
+   programmatic changing of items more easily. Also, better for using with
+   the macro. Less repetition is good.
+   
+   *Thu Jun 25 01:10* /Re-added ’from app import views’/
+   Removing it broke things.
+   
+   *Thu Jun 25 00:28* /Add documentation/
+   *Wed Jun 24 23:31* /Remove an extraneous newline/
+   *Wed Jun 24 23:31* /Add basic automated testing framework/
+   Will need to add database later for test cases
+   
+   *Wed Jun 24 23:09* /Show validation errors under input box/
+   *Wed Jun 24 23:03* /Only allow list entry by custom specification/
+   Also clean up documentation strings.
+   
+   Set to fallback to default list if given an empty list. Need to add
+   messages showing validation errors.
+   
+   *Wed Jun 24 15:47* /Add debug logging/
+   *Wed Jun 24 15:34* /Add error page/
+   *Wed Jun 24 14:51* /Ask for forgiveness when passing debug parameter/
+   Assign use_debug only if debug is specified. Otherwise, ask for
+   forgiveness when referencing nonexistent variable.
+   
+   *Wed Jun 24 14:45* /Allow script variable to pass debug parameter/
+   *Wed Jun 24 14:44* /Display all sort steps after sorting/
+   *Wed Jun 24 14:03* /Modify sort algs to generate list of sorting steps/
+   Precursor to displaying whole algorithm. Currently sorts entire list
+   before displaying anything; maybe later change to update page while
+   sorting is in progress.
+   
+   *Wed Jun 24 12:04* /Change sort algs to modify in-place/
+   Avoids duplicating new = list(l) in every sort function
+   
+   *Wed Jun 24 02:12* /Temporary fix for odd assignment crossover/
+   Both source and destination lists were being sorted together; upon
+   inspection, the reason was that when doing a = b, and b is a list, then
+   whatever is done to b is also done to a. This is really odd and needs to
+   be looked at better.
+   
+   *Wed Jun 24 02:10* /Refactor to call properties of algs()/
+   Previous method was to copy properties to a dictionary and insert from
+   there, which was obviously poor and inefficient. All props to be
+   displayed are now put in SortAlg.props
+   
+   *Wed Jun 24 01:02* /Add option for random list of specified size/
+   *Wed Jun 24 00:39* /Add (another) wiki folder/
+   *Wed Jun 24 00:39* /Change is_ascending to descending, as it should be/
+   Still has no effect, but now makes sense.
+   
+   *Tue Jun 23 23:00* /Add emacs autosave files/
+   *Tue Jun 23 22:54* /Add basic input form with returned result/
+   Currently only returns a default list sorted by the selected algorithm
+   
+   *Tue Jun 23 22:52* /Prepare for forms and add base template file/
+   Base template file contains things that don’t change page-to-page, e.g.
+   header and footer. Currently using Jinja2 templating engine.
+   
+   *Tue Jun 23 22:50* /Add bogosort and selection sort for testing/
+   *Tue Jun 23 22:48* /Add configuration file/
+   *Tue Jun 23 02:11* /Add flask virtualenv folder/
+   Shouldn't be under version control, but should be in final release so teacher can start program and go.
+   
+   *Tue Jun 23 02:09* /Add basic templates and pages/
+   Initial changes with base pages required to start work on backend function generation.
+   
+   *Sun Jun 14 22:18* /Add wiki folder/
+   *Sun Jun 14 22:17* /Modify wording/
+   *Sun Jun 14 18:33* /Initial commit/
+   
+   #+END:

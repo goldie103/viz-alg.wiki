@@ -72,11 +72,18 @@
    :BLOCKER:  previous-sibling
    :ORDERED:  t
    :END:
-*** ☐ Database
+*** ☒ Initial test algorithms
+    CLOCK: [2015-06-23 Tue 01:30]--[2015-06-23 Tue 02:15] =>  0:45
+    :PROPERTIES:
+    :Effort:   00:15
+    :END:
+*** ☒ Base framework
+    CLOCK: [2015-06-23 Tue 21:35]--[2015-06-24 Wed 02:13] =>  4:38
     :PROPERTIES:
     :Effort:   01:30
     :END:
-*** ☐ Back-End Functions
+
+*** ☐ Back-end functions
     :PROPERTIES:
     :Effort:   03:00
     :task_id:  backend
@@ -92,8 +99,15 @@
    :PROPERTIES:
    :ORDERED:  t
    :END:      
-*** ☐ Alpha Test
+*** ☐ Testing framework
+    CLOCK: [2015-06-25 Thu 11:21]--[2015-06-25 Thu 13:20] =>  1:59
+    CLOCK: [2015-06-24 Wed 23:05]--[2015-06-24 Wed 23:35] =>  0:30
+    CLOCK: [2015-06-24 Wed 14:40]--[2015-06-24 Wed 15:50] =>  1:10
     :PROPERTIES:
+    :Effort:   01:30
+    :END:
+*** ☐ Alpha Test
+    :PROPERTIES: 
     :Effort:   00:15
     :task_id:  alpha
     :BLOCKER:  backend
@@ -109,9 +123,10 @@
    :task_id:  docs
    :END:      
 
-*** Internal Documentation
+*** ☐ Internal Documentation
+    CLOCK: [2015-06-25 Thu 00:05]--[2015-06-25 Thu 00:22] =>  0:17
   :PROPERTIES:
-  :Effort:   1:00
+  :Effort:   0:15
   :END:
 *** User Documentation
 **** User guide
@@ -134,20 +149,20 @@
   :Effort:   00:30
   :END:
 
-** ☐ Milestones
-*** ☐ Project start
+** Milestones
+*** Project start
     :PROPERTIES:
     :task_id:  start
     :END:
-*** ☐ Alpha version
+*** Alpha version
     :PROPERTIES:
     :BLOCKER:  alpha
     :END:
-*** ☐ Beta version
+*** Beta version
     :PROPERTIES:
     :BLOCKER:  beta
     :END:
-*** ☐ Finished
+*** Finished
     :PROPERTIES:
     :BLOCKER:  beta docs
     :END:

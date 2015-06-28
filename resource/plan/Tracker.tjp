@@ -1,6 +1,6 @@
 project nil "Viz-alg" "1.0" 2015-06-17 - 2015-06-26 {
-  timingresolution 15 min
   timeformat "%H-%d"
+  timingresolution 15 min
 }
 shift s40 "Part time shift" {
   workinghours wed, thu, fri off
@@ -50,21 +50,54 @@ task viz_alg "Viz-alg" {
   }
   task software "Software Development" {
     depends !timekeeping
-    task database "Database" {
+    complete 100
+    task initial "Initial test algorithms" {
+      complete 100
+      effort 0.2h
+    }
+    task core "Core framework" {
+      depends !initial
+      complete 100
       effort 1.5h
     }
-    task backend "Back-End Functions" {
-      depends !database
+    task backend "Core back-end" {
+      depends !core
+      complete 100
       effort 3.0h
     }
-    task frontend "Front-End Interface" {
+    task frontend "Core front-end" {
       depends !backend
+      complete 100
       effort 5.0h
+    }
+    task priority "Priority 2 back-end" {
+      depends !frontend
+      complete 100
+      effort 1.5h
+    }
+    task priority__2 "Priority 2 front-end" {
+      depends !priority
+      complete 100
+      effort 1.0h
+    }
+    task additional "Additional front-end" {
+      depends !priority__2
+      complete 100
+      effort 1.5h
+    }
+    task additional_back_end "Additional back-end" {
+      depends !additional
+      effort 2.0h
     }
   }
   task software_testing "Software testing" {
+    task testing "Testing framework" {
+      complete 100
+      effort 1.5h
+    }
     task alpha "Alpha Test" {
-      depends !!software.backend
+      depends !testing, !!software.backend
+      complete 100
       effort 0.2h
     }
     task beta "Beta Test" {
@@ -73,22 +106,14 @@ task viz_alg "Viz-alg" {
     }
   }
   task docs "Documentation" {
+    complete 100
     task internal "Internal Documentation" {
-      effort 1.0h
+      complete 100
+      effort 0.2h
     }
     task user "User Documentation" {
-      task user "User guide" {
-        effort 0.5h
-      }
-      task getting "Getting Started/Installation guide" {
-        effort 1.0h
-      }
-      task troubleshooting "Troubleshooting guide" {
-        effort 0.5h
-      }
-      task tutorial "Tutorial" {
-        effort 0.5h
-      }
+      complete 100
+      effort 0.5h
     }
   }
   task milestones "Milestones" {
@@ -109,35 +134,27 @@ task viz_alg "Viz-alg" {
     }
   }
 }
+
+macro TaskTip [
+  tooltip istask() -8<-
+    '''Start: ''' <-query attribute='start'->
+    '''End: ''' <-query attribute='end'->
+    '''Precursors: '''
+    <-query attribute='precursors'->
+    '''Followers: '''
+    <-query attribute='followers'->
+    ->8-
+]
+
 textreport report "Plan" {
   formats html
-  header '== Tracker =='
-
   center -8<-
-    [#Plan Plan] | [#Resource_Allocation Resource Allocation]
-    ----
-    === Plan ===
     <[report id="plan"]>
-    ----
-    === Resource Allocation ===
-    <[report id="resourceGraph"]>
   ->8-
 }
 
-# A traditional Gantt chart with a project overview.
 taskreport plan "" {
   headline "Project Plan"
-  columns bsi, name, start, end, effort, chart
-  loadunit shortauto
+  columns name, start, end, effort, chart { scale day width 1500 ${TaskTip} }
   hideresource 1
-}
-
-# A graph showing resource allocation. It identifies whether each
-# resource is under- or over-allocated for.
-resourcereport resourceGraph "" {
-  headline "Resource Allocation Graph"
-  columns no, name, effort, weekly
-  loadunit shortauto
-  hidetask ~(isleaf() & isleaf_())
-  sorttasks plan.start.up
-}
+ } 

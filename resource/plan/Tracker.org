@@ -1,4 +1,5 @@
 #+PROPERTY: Effort_ALL 00:15 00:30 01:00 01:30 02:00 03:00 05:00 08:00
+#+COLUMNS:  %70ITEM(Task) %Effort(Est){:} %5CLOCKSUM(Act){:}
 
 * ☐ Viz-alg                                             :taskjuggler_project:
   DEADLINE: <2015-06-26 Fri> SCHEDULED: <2015-06-17 Wed>
@@ -67,7 +68,7 @@
    :PROPERTIES:
    :Effort:   2:00
    :END:
-** ☐ Software Development
+** ☒ Software Development
    :PROPERTIES:
    :BLOCKER:  previous-sibling
    :ORDERED:  t
@@ -77,78 +78,87 @@
     :PROPERTIES:
     :Effort:   00:15
     :END:
-*** ☒ Base framework
+*** ☒ Core framework
     CLOCK: [2015-06-23 Tue 21:35]--[2015-06-24 Wed 02:13] =>  4:38
     :PROPERTIES:
     :Effort:   01:30
     :END:
 
-*** ☐ Back-end functions
+*** ☒ Core back-end
+    CLOCK: [2015-06-25 Thu 12:44]--[2015-06-25 Thu 13:45] =>  1:01
     :PROPERTIES:
     :Effort:   03:00
     :task_id:  backend
     :END:
-*** ☐ Front-End Interface
+*** ☒ Core front-end
+    CLOCK: [2015-06-25 Thu 14:45]--[2015-06-25 Thu 16:12] =>  1:27
     :PROPERTIES:
     :Effort:   05:00
     :BLOCKER:  
     :task_id:  frontend
     :END:
+*** ☒ Priority 2 back-end
+    CLOCK: [2015-06-26 Fri 15:40]--[2015-06-27 Sat 01:41] => 10:01
+    CLOCK: [2015-06-25 Thu 16:13]--[2015-06-26 Fri 03:16] => 11:03
+    :PROPERTIES:
+    :Effort:   01:30
+    :END:
+*** ☒ Priority 2 front-end
+    CLOCK: [2015-06-27 Sat 01:44]--[2015-06-27 Sat 03:44] =>  2:00
+    :PROPERTIES:
+    :Effort:   01:00
+    :END:      
+*** ☒ Additional front-end
+    CLOCK: [2015-06-27 Sat 15:45]--[2015-06-28 Sun 04:45] => 13:00
+    :PROPERTIES:
+    :Effort:   01:30
+    :END:
 
+*** ☐ Additional back-end
+    CLOCK: [2015-06-28 Sun 12:43]--[2015-06-28 Sun 15:44] =>  3:01
+    :PROPERTIES: 
+    :Effort:   02:00
+    :END:
 ** ☐ Software testing
    :PROPERTIES:
    :ORDERED:  t
    :END:      
-*** ☐ Testing framework
+*** ☒ Testing framework
     CLOCK: [2015-06-25 Thu 11:21]--[2015-06-25 Thu 13:20] =>  1:59
     CLOCK: [2015-06-24 Wed 23:05]--[2015-06-24 Wed 23:35] =>  0:30
     CLOCK: [2015-06-24 Wed 14:40]--[2015-06-24 Wed 15:50] =>  1:10
     :PROPERTIES:
     :Effort:   01:30
     :END:
-*** ☐ Alpha Test
+*** ☒ Alpha Test
     :PROPERTIES: 
     :Effort:   00:15
     :task_id:  alpha
     :BLOCKER:  backend
     :END:
 *** ☐ Beta Test
+    CLOCK: [2015-06-28 Sun 15:47]--[2015-06-28 Sun 15:47] =>  0:00
     :PROPERTIES:
     :Effort:   00:30
     :task_id:  beta
     :BLOCKER:  frontend
     :END:
-** ☐ Documentation
+** ☒ Documentation
    :PROPERTIES:
    :task_id:  docs
    :END:      
 
-*** ☐ Internal Documentation
+*** ☒ Internal Documentation
+    CLOCK: [2015-06-27 Sat 15:47]--[2015-06-27 Sat 16:48] =>  1:01
     CLOCK: [2015-06-25 Thu 00:05]--[2015-06-25 Thu 00:22] =>  0:17
   :PROPERTIES:
   :Effort:   0:15
   :END:
-*** User Documentation
-**** User guide
-  :PROPERTIES:
-  :Effort:   00:30
-  :END:
-
-**** Getting Started/Installation guide
-  :PROPERTIES:
-  :Effort:   01:00
-  :END:
-     
-**** Troubleshooting guide
-  :PROPERTIES:
-  :Effort:   00:30
-  :END:
-
-**** Tutorial
-  :PROPERTIES:
-  :Effort:   00:30
-  :END:
-
+*** ☒ User Documentation
+    CLOCK: [2015-06-28 Sun 14:48]--[2015-06-28 Sun 15:30] =>  0:42
+    :PROPERTIES:
+    :Effort:   00:30
+    :END:
 ** Milestones
 *** Project start
     :PROPERTIES:

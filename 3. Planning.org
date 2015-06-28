@@ -3,44 +3,46 @@
 * Expected v. actual times
   Emacs clocking functionality allows you to clock in and out with the times that you work on certain projects, and then allow comparison with expected work times to complete a project. The below table is generated with Emacs Org-Mode and column view reports.
   #+BEGIN: columnview :id "file:resource/plan/Tracker.org" :hlines 2
-  | Task                                    | Estimated | Actual |
-  |-----------------------------------------+-----------+--------|
-  | * ☐ Viz-alg :taskjuggler_project:       |     20:15 |  17:55 |
-  |-----------------------------------------+-----------+--------|
-  | ** ☒ Specification                      |      4:30 |  13:04 |
-  | *** ☒ Initial problem definition        |     00:30 |   1:13 |
-  | *** ☒ System modelling                  |      2:30 |   6:22 |
-  | **** ☒ DFD                              |     00:30 |   2:55 |
-  | **** ☒ Structure chart                  |     00:30 |   1:08 |
-  | **** ☒ IPO Diagram                      |     00:15 |   0:05 |
-  | **** ☒ Data dictionary                  |     00:15 |   0:19 |
-  | **** ☒ Storyboards                      |     01:00 |   1:55 |
-  | *** ☒ Known algorithms                  |     01:30 |   5:29 |
-  |-----------------------------------------+-----------+--------|
-  | ** ☐ Timekeeping                        |      2:00 |   4:51 |
-  |-----------------------------------------+-----------+--------|
-  | ** ☐ Software Development               |      9:30 |        |
-  | *** ☐ Database                          |     01:30 |        |
-  | *** ☐ Back-End Functions                |     03:00 |        |
-  | *** ☐ Front-End Interface               |     05:00 |        |
-  |-----------------------------------------+-----------+--------|
-  | ** ☐ Software testing                   |      0:45 |        |
-  | *** ☐ Alpha Test                        |     00:15 |        |
-  | *** ☐ Beta Test                         |     00:30 |        |
-  |-----------------------------------------+-----------+--------|
-  | ** ☐ Documentation                      |      3:30 |        |
-  | *** Internal Documentation              |      1:00 |        |
-  | *** User Documentation                  |      2:30 |        |
-  | **** User guide                         |     00:30 |        |
-  | **** Getting Started/Installation guide |     01:00 |        |
-  | **** Troubleshooting guide              |     00:30 |        |
-  | **** Tutorial                           |     00:30 |        |
-  |-----------------------------------------+-----------+--------|
-  | ** ☐ Milestones                         |           |        |
-  | *** ☐ Project start                     |           |        |
-  | *** ☐ Alpha version                     |           |        |
-  | *** ☐ Beta version                      |           |        |
-  | *** ☐ Finished                          |           |        |
+  | Task                              |     Est |      Act |
+  |-----------------------------------+---------+----------|
+  | * ☐ Viz-alg :taskjuggler_project: | 1d 1:15 | 2d 23:08 |
+  |-----------------------------------+---------+----------|
+  | ** ☒ Specification                |    4:30 |    13:04 |
+  | *** ☒ Initial problem definition  |   00:30 |     1:13 |
+  | *** ☒ System modelling            |    2:30 |     6:22 |
+  | **** ☒ DFD                        |   00:30 |     2:55 |
+  | **** ☒ Structure chart            |   00:30 |     1:08 |
+  | **** ☒ IPO Diagram                |   00:15 |     0:05 |
+  | **** ☒ Data dictionary            |   00:15 |     0:19 |
+  | **** ☒ Storyboards                |   01:00 |     1:55 |
+  | *** ☒ Known algorithms            |   01:30 |     5:29 |
+  |-----------------------------------+---------+----------|
+  | ** ☒ Timekeeping                  |    2:00 |     5:29 |
+  |-----------------------------------+---------+----------|
+  | ** ☒ Software Development         |   15:45 | 1d 22:56 |
+  | *** ☒ Initial test algorithms     |   00:15 |     0:45 |
+  | *** ☒ Core framework              |   01:30 |     4:38 |
+  | *** ☒ Core back-end               |   03:00 |     1:01 |
+  | *** ☒ Core front-end              |   05:00 |     1:27 |
+  | *** ☒ Priority 2 back-end         |   01:30 |    21:04 |
+  | *** ☒ Priority 2 front-end        |   01:00 |     2:00 |
+  | *** ☒ Additional front-end        |   01:30 |    13:00 |
+  | *** ☐ Additional back-end         |   02:00 |     3:01 |
+  |-----------------------------------+---------+----------|
+  | ** ☐ Software testing             |    2:15 |     3:39 |
+  | *** ☒ Testing framework           |   01:30 |     3:39 |
+  | *** ☒ Alpha Test                  |   00:15 |          |
+  | *** ☐ Beta Test                   |   00:30 |          |
+  |-----------------------------------+---------+----------|
+  | ** ☒ Documentation                |    0:45 |     2:00 |
+  | *** ☒ Internal Documentation      |    0:15 |     1:18 |
+  | *** ☒ User Documentation          |   00:30 |     0:42 |
+  |-----------------------------------+---------+----------|
+  | ** Milestones                     |         |          |
+  | *** Project start                 |         |          |
+  | *** Alpha version                 |         |          |
+  | *** Beta version                  |         |          |
+  | *** Finished                      |         |          |
   #+END:
 
 * Logbook
@@ -48,6 +50,8 @@
   
 ** Wiki
   #+BEGIN: git-log-view :format "*%<(18,trunc)%cd* /%s/%+b" :args ("--date=local") :trunc t
+  *Sun Jun 28 15:58* /Update tracker/
+  *Thu Jun 25 13:24* /Update tracker and planner/
   *Wed Jun 24 00:30* /Add slightly nonsensical gantt chart/
   *Wed Jun 24 00:02* /Put resource/plan/ under version control again/
   Semantically it shouldn’t be, but practically it needs to be as frequent
@@ -145,6 +149,147 @@
 
 ** Project
    #+BEGIN: git-log-view :repo "../" :format "*%<(18,trunc)%cd* /%s/%+b" :args ("--date=local") :trunc t
+   *Sun Jun 28 15:40* /Attempt to grab sort information from Wikipedia/
+   Failed; leaving methods and framework in for now to attempt to implement later.
+   
+   *Sun Jun 28 13:36* /Add styling for visualization and footer/
+   *Sun Jun 28 13:36* /Modify to deal with removal of ’shown’ class/
+   Some hidden containers need a custom display set, so having a ’shown’
+   element with a fixed ’display: block;’ property doesn’t work. Attempting
+   to use nesting by applying the hidden element after doesn’t work, so
+   inline styles will have to do.
+   
+   *Sun Jun 28 03:30* /Add brunt of styling for main page and layout/
+   *Sun Jun 28 03:17* /Remove title from template and fix static link/
+   Title doesn’t need to be in template as first page doesn’t need a title.
+   
+   Static link previously was /static/. Only needs to be static/ due to
+   flask url routing.
+   
+   *Sun Jun 28 03:16* /Put form inside a <fieldset> tag/
+   So accessibility software can target the <legend> tag.
+   
+   *Sun Jun 28 03:13* /Add description tags, hint, move errors out of ul/
+   Putting a <ul> inside a <p> apparently makes the browser upset.
+   
+   *Sun Jun 28 03:12* /Remove generated CSS files from version control/
+   *Sun Jun 28 03:10* /Change description for source to not list default/
+   It’s given as a placeholder anyway.
+   
+   *Sun Jun 28 03:08* /Add generated CSS files and Sass cache folder/
+   *Sun Jun 28 00:48* /Avoid repetition of <label> tags/
+   Didn’t know that form.label automatically wraps the result in <label> tags.
+   
+   *Sat Jun 27 20:10* /Merge remote-tracking branch 'refs/remotes/origin/master' into styling/
+   *Sat Jun 27 20:03* /Fix selection sort getting min rather than min_i/
+   min_i was being assigned to the minimum value rather than the index of
+   the minimum value.
+   
+   *Sat Jun 27 20:01* /Update in accordance with old changes in algs/
+   *Sat Jun 27 19:46* /Fix parse_source() duplication and leftover call/
+   Didn’t change call when moving it back out of the SortAlg class, and
+   also merge resulted in unnoticed extra parse_source() definition.
+   
+   *Sat Jun 27 19:45* /Add SCSS stylesheet with color scheme/
+   *Sat Jun 27 19:09* /Add rudimentary styles/
+   *Sat Jun 27 19:02* /Merge branch 'docs-internal'/
+   Conflicts:
+   	app/algs.py
+   	tests.py
+   
+   *Sat Jun 27 18:40* /Add Sphinx configuration settings/
+   *Sat Jun 27 18:31* /Add and neaten up docstrings and comments./
+   Use Google style docstring comments for exporting to Sphinx with napolean.
+   
+   *Sat Jun 27 16:32* /Remove vars that shouldn’t be there/
+   AVAILABLE_ALGS is now generated and DEFAULT_SOURCE is in algs.py.
+   
+   *Sat Jun 27 16:31* /Modify to auto generate list of available algs/
+   *Sat Jun 27 15:49* /Add Sphinx documentation files/
+   *Sat Jun 27 15:00* /Add internal documentation and fix docstrings/
+   *Sat Jun 27 12:55* /Put intro text in a <section> tag/
+   *Sat Jun 27 12:55* /Change ’Home’ nav link to ’Viz-alg’/
+   *Sat Jun 27 12:52* /Modify selection sort for readability & efficiency/
+   Now avoids copying and destroying sublist for every step.
+   
+   *Sat Jun 27 02:00* /Add an id to the content block/
+   Easier to style.
+   
+   *Sat Jun 27 01:55* /Ensure ’Prev’ button doesn’t show on first load/
+   Also add <script> tag to new custom head block.
+   
+   *Sat Jun 27 01:54* /Modify to allow each page to have a different head/
+   Also put content inside a <section> tag to allow styling of just the
+   content. Could have used a div but <section> has semantic meaning when a
+   header can be put at the top of the page.
+   
+   *Sat Jun 27 01:38* /Add algorithm next/prev viewing/
+   Done through Javascript, but entire list is still populated before the
+   user is shown anything. Attempts to have the next step generated
+   server-side failed due to lack of experience in Javascript and Ajax.
+   
+   *Sat Jun 27 01:37* /Accommodate SortAlg changes and handle err302/
+   alg.alg() now needs to be called manually.
+   
+   *Sat Jun 27 01:26* /Add render_alg for rendering each step of alg/
+   Used to avoid repetition in explicitly defining the first step of each
+   sort procedure to be shown by default.
+   
+   *Sat Jun 27 01:25* /Add .hidden and .shown for which current step/
+   Slightly harder to manage than adding only .shown and having hidden be
+   the default state for steps, but this also allows the .hidden class to
+   be used for other things and is also better for future maintainability
+   if changes in how non-current steps are displayed happen.
+   
+   *Sat Jun 27 01:24* /Add get_step() method of retrieving specified step/
+   For future possible implementation of steps being calculated and fetched
+   server-side as each as requested.
+   
+   *Fri Jun 26 00:25* /Remove superfluous SortAlg.next_step() function/
+   All it did was call alg.alg(1) anyway
+   
+   *Fri Jun 26 00:23* /Unpack SortAlg.props into associated attributes/
+   They were only being stored in .props due to a misunderstanding on my
+   part on how the Jinja templating engine works; I mistook an error caused
+   by something else to mean that you couldn’t reference variables directly
+   from an object.
+   
+   *Fri Jun 26 00:09* /Refactor algs into a single function for each one/
+   This allows the alg to be called with any number of steps with SortAlg.alg()
+   
+   *Fri Jun 26 00:09* /Fix typo in import statement/
+   *Thu Jun 25 23:54* /Add argument to use quick testing (no coverage)/
+   *Thu Jun 25 23:45* /Include GetoptError to state long --debug option/
+   *Thu Jun 25 22:50* /Fix error forgetting to rename call to source/
+   *Thu Jun 25 22:49* /Remove empty list handling code/
+   This is now implemented entirely in algs.py
+   
+   *Thu Jun 25 22:42* /Rename functions to follow uniform naming scheme/
+   Also re-add from config import statement after forgetting to do so when
+   added for quick and dirty testing purposes.
+   
+   *Thu Jun 25 22:40* /Add individual functions for each sort step/
+   Precursor to fetching each step as it is called for
+   
+   *Thu Jun 25 22:39* /Display contents of failed list on failure/
+   *Thu Jun 25 22:09* /Use builtin min() function for sort_selection/
+   Fits better with planned sorting function as well as avoids defining own
+   min() implementation.
+   
+   Also for fitting in better with future modifications for separate
+   functions for each step.
+   
+   *Thu Jun 25 21:58* /Modify default into more out of order list/
+   *Thu Jun 25 21:51* /Test correct sorted result before steps/
+   *Thu Jun 25 20:42* /Better handling for empty lists and remap function/
+   Remap function needed for future changes in ensuring custom list is in
+   showable range.
+   
+   *Thu Jun 25 20:41* /Set default values to more spread over 0-200 range/
+   *Thu Jun 25 16:27* /Change empty lists to be handled by SortAlg/
+   *Thu Jun 25 16:13* /Remove unnecessary HTML tags and add base styles/
+   CSS styles for visualising list items
+   
    *Thu Jun 25 13:19* /Add other venv folder and tmp folder/
    /tmp contains logging and error outputs
    /venv will maybe become new virtualenv once OS permissions are sorted out
